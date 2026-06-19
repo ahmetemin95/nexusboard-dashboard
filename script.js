@@ -352,4 +352,97 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // ========== DATE RANGE FILTER (Chart data update) ==========
+    const dateRangeBtns = document.querySelectorAll('.date-range-btn');
+    const revenueDataSets = {
+        '7d':  { labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], current: [6800,7200,7100,8200,9100,8400,7800], previous: [5900,6100,6300,7100,7500,7000,6500] },
+        '30d': { labels: ['Jan','Feb','Mar','Apr','May','Jun'], current: [32000,36000,34500,41000,44200,48256], previous: [28000,30000,29500,35000,37800,39200] },
+        '90d': { labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'], current: [28000,32000,36000,34500,41000,44200,48256,52000,55400], previous: [22000,25000,28000,29500,32000,35000,37800,39200,41000] },
+    };
+
+    if (dateRangeBtns.length && typeof Chart !== 'undefined') {
+        dateRangeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                dateRangeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const range = btn.getAttribute('data-range');
+                updateRevenueChart(range);
+            });
+        });
+    }
+
+    function updateRevenueChart(range) {
+        const data = revenueDataSets[range];
+        if (!data) return;
+        const canvas = document.getElementById('revenueChart');
+        if (!canvas) return;
+        const chart = Chart.getChart(canvas);
+        if (!chart) return;
+        chart.data.labels = data.labels;
+        chart.data.datasets[0].data = data.current;
+        chart.data.datasets[1].data = data.previous;
+        chart.update('active');
+    }
+
+    // ========== THEME TOGGLE (Light/Dark) ==========
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            themeToggle.innerHTML = isLight
+                ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+                : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+        });
+    }
+
+    // ========== TABLE STATUS FILTER ==========
+    const statusFilter = document.getElementById('statusFilter');
+    if (statusFilter) {
+        statusFilter.addEventListener('change', () => {
+            const filter = statusFilter.value;
+            document.querySelectorAll('.data-table tbody tr').forEach(row => {
+                const badge = row.querySelector('.status-badge');
+                if (!badge) return;
+                const status = badge.textContent.trim().toLowerCase();
+                row.style.display = (filter === 'all' || status === filter) ? '' : 'none';
+            });
+        });
+    }
+
+    // ========== REFRESH BUTTON ==========
+    const refreshBtn = document.getElementById('refreshBtn');
+    if (refreshBtn) {
+        refreshBtn.addEventListener('click', () => {
+            refreshBtn.classList.add('spinning');
+
+            // Randomize stat values
+            const statEls = document.querySelectorAll('.stat-card-value');
+            statEls.forEach(el => {
+                const text = el.textContent.trim();
+                let val;
+                if (text.startsWith('$')) {
+                    val = Math.round(30000 + Math.random() * 30000);
+                    el.textContent = '$' + val.toLocaleString();
+                } else if (text.endsWith('%')) {
+                    val = (2 + Math.random() * 3).toFixed(2);
+                    el.textContent = val + '%';
+                } else if (text.includes(',')) {
+                    val = Math.round(100 + Math.random() * 200);
+                    el.textContent = val.toLocaleString();
+                }
+            });
+
+            setTimeout(() => { refreshBtn.classList.remove('spinning'); }, 800);
+        });
+    }
+
+    // ========== KPI COMPARISON BADGES ==========
+    document.querySelectorAll('.kpi-change').forEach(el => {
+        const val = parseFloat(el.getAttribute('data-change'));
+        if (isNaN(val)) return;
+        el.textContent = (val >= 0 ? '▲ ' : '▼ ') + Math.abs(val) + '%';
+        el.classList.add(val >= 0 ? 'kpi-up' : 'kpi-down');
+    });
+
 });

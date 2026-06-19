@@ -798,3 +798,151 @@ input, select, textarea { font-family: var(--font); }
     .data-table th:nth-child(3),
     .data-table td:nth-child(3) { display: none; }
 }
+
+/* ============================================
+   ENHANCED: KPI Change Badges
+   ============================================ */
+.kpi-change {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.kpi-up {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+}
+
+.kpi-down {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
+
+/* ============================================
+   ENHANCED: Date Range Buttons
+   ============================================ */
+.date-range-btn {
+    background: transparent;
+    border: 1px solid var(--border, #222228);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #71717a;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+}
+
+.date-range-btn:hover,
+.date-range-btn.active {
+    background: #6366f1;
+    border-color: #6366f1;
+    color: #fff;
+}
+
+/* ============================================
+   ENHANCED: Theme Toggle + Refresh
+   ============================================ */
+.spinning svg {
+    animation: spin 0.8s linear;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Light theme */
+body.light-theme {
+    background: #f8f9fa;
+    color: #374151;
+}
+
+body.light-theme .sidebar {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+
+body.light-theme .main {
+    background: #f3f4f6;
+}
+
+body.light-theme .topbar {
+    background: rgba(255,255,255,0.9);
+    border-color: #e5e7eb;
+}
+
+body.light-theme .card,
+body.light-theme .stat-card {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+
+body.light-theme .stat-card-value,
+body.light-theme .card-title,
+body.light-theme .topbar-greeting h1,
+body.light-theme .nav-item.active {
+    color: #111827;
+}
+
+body.light-theme .stat-card-label,
+body.light-theme .card-subtitle,
+body.light-theme .topbar-greeting p,
+body.light-theme .nav-item {
+    color: #6b7280;
+}
+
+body.light-theme .data-table th {
+    background: #f9fafb;
+    color: #6b7280;
+}
+
+body.light-theme .data-table td {
+    border-color: #e5e7eb;
+    color: #374151;
+}
+
+body.light-theme .search-box {
+    background: #f3f4f6;
+    border-color: #e5e7eb;
+}
+
+body.light-theme .search-box input {
+    color: #111827;
+}
+
+/* ============================================
+   ENHANCED: Status Filter
+   ============================================ */
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-filter {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #222228;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    color: #a1a1aa;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    outline: none;
+}
+
+.status-filter:focus {
+    border-color: #6366f1;
+}
+
+body.light-theme .status-filter {
+    background: #f3f4f6;
+    border-color: #e5e7eb;
+    color: #374151;
+}
